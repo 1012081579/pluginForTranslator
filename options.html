@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Context Word Translator 设置</title>
+    <link rel="stylesheet" href="src/options.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <p class="kicker">Chrome 扩展设置</p>
+        <h1>Context Word Translator</h1>
+        <p class="summary">划词后按上下文给出中文释义，并通过浏览器语音播放美式英语读音。</p>
+      </header>
+
+      <section class="section">
+        <div class="sectionHeader">
+          <h2>划词行为</h2>
+        </div>
+
+        <label class="switchRow">
+          <span>
+            <strong>自动显示翻译浮窗</strong>
+            <small>选中英文单词、短语或句子后立即显示释义。</small>
+          </span>
+          <input id="autoPopup" type="checkbox">
+        </label>
+
+        <label class="switchRow">
+          <span>
+            <strong>只处理英文文本</strong>
+            <small>避免选中中文、数字或混合内容时误触发。</small>
+          </span>
+          <input id="englishOnly" type="checkbox">
+        </label>
+
+        <label class="field">
+          <span>上下文字符数</span>
+          <input id="contextChars" type="number" min="80" max="1000" step="20">
+        </label>
+      </section>
+
+      <section class="section">
+        <div class="sectionHeader">
+          <h2>上下文 AI 翻译</h2>
+          <p>启用后会把选中文本、所在句子和附近段落发送到 AI 接口，让模型根据语境推理单词、短语或句子的中文意思。</p>
+        </div>
+
+        <label class="switchRow">
+          <span>
+            <strong>启用 AI 上下文翻译</strong>
+            <small>适合一词多义和整句理解，例如 bank、charge、issue 或长句。</small>
+          </span>
+          <input id="useAi" type="checkbox">
+        </label>
+
+        <label class="field">
+          <span>AI API 地址</span>
+          <input id="apiBaseUrl" type="url" placeholder="https://api.openai.com/v1">
+        </label>
+
+        <label class="field">
+          <span>OpenAI API Key</span>
+          <input id="apiKey" type="password" placeholder="sk-...">
+        </label>
+
+        <label class="field">
+          <span>模型</span>
+          <input id="model" type="text" placeholder="gpt-4o-mini">
+        </label>
+
+        <label class="switchRow">
+          <span>
+            <strong>使用公开翻译接口兜底</strong>
+            <small>未启用 AI 或 AI 失败时，仍尽量显示基础释义。</small>
+          </span>
+          <input id="fallbackTranslate" type="checkbox">
+        </label>
+      </section>
+
+      <footer class="actions">
+        <button id="testButton" type="button" class="secondary">测试翻译</button>
+        <button id="saveButton" type="button" class="primary">保存设置</button>
+      </footer>
+
+      <p id="status" class="status" role="status"></p>
+    </main>
+
+    <script src="src/options.js"></script>
+  </body>
+</html>

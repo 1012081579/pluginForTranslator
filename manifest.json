@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Context Word Translator",
+  "description": "划词后根据上下文显示中文释义，并可播放美式英语读音。",
+  "version": "0.1.0",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://api.mymemory.translated.net/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Context Word Translator",
+    "default_popup": "popup.html"
+  }
+}
